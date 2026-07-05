@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NJ Transit Ticket Generator Mockup</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+    <div class="generator-container">
+        <h2 style="margin-top:0; color:#222;">Ticket Settings</h2>
+        <div class="input-form">
+            <label for="zoneSelect">Select Route/Zone Name:</label>
+            <select id="zoneSelect">
+                <option value="INTERSTATE">Interstate</option>
+                <option value="LOCAL">Local</option>
+            </select>
+
+            <label for="zoneNum">Zone Number:</label>
+            <select id="zoneNum">
+                <option value="3">3</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="4">4</option>
+            </select>
+
+            <label for="fareType">Ticket Heading / Type:</label>
+            <select id="fareType">
+                <option value="One Way Ticket">One Way Ticket</option>
+                <option value="Day Pass">Day Pass</option>
+            </select>
+
+            <button onclick="generateTicket()">Update & Activate Ticket</button>
+        </div>
+    </div>
+
+    <div class="mobile-frame">
+        <div class="app-header">
+            <span class="back-arrow">&#12296;</span>
+            <span id="headerTicketType">One Way Ticket</span>
+        </div>
+
+        <div class="ticket-card">
+            <div class="qr-outer-border">
+                <div id="qrcode"></div>
+            </div>
+            <div class="tap-text">Tap to enlarge</div>
+            
+            <hr class="divider">
+
+            <p class="ticket-route" id="displayRoute">INTERSTATE</p>
+            <div class="ticket-zone-num" id="displayZoneNum">3</div>
+            <p class="ticket-type-label">ZONE RIDE</p>
+            <p class="passenger-count">1 Adult</p>
+
+            <div class="bottom-branding-bar">
+                <div class="bar-chunk-1"></div>
+                <div class="bar-chunk-2"></div>
+                <div class="bar-chunk-3"></div>
+            </div>
+
+            <div class="animated-progress-track">
+                <div class="animated-progress-bar"></div>
+            </div>
+
+            <p class="expiry-countdown-text">Expires in <strong id="countdownTimer">38:21</strong></p>
+            <p class="instructions-link">View Onboard Validator Instructions</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

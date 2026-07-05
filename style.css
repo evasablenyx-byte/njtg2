@@ -1,0 +1,222 @@
+/* Layout Elements */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f0f4f8;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 40px;
+    margin: 0;
+}
+
+.generator-container {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    width: 320px;
+}
+
+.input-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.input-form select, .input-form button {
+    display: block;
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.input-form button {
+    background-color: #0076c6;
+    color: white;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.input-form button:hover {
+    background-color: #005a99;
+}
+
+/* --- Mobile Screen Mockup Frame --- */
+.mobile-frame {
+    width: 360px;
+    height: 740px;
+    background-color: #1e88e5; 
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    border: 8px solid #222; 
+}
+
+/* App Header Bar */
+.app-header {
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    font-weight: 500;
+    font-size: 16px;
+    position: relative;
+}
+
+.app-header .back-arrow {
+    position: absolute;
+    left: 20px;
+    top: 15px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* White Ticket Body Panel */
+.ticket-card {
+    background-color: white;
+    margin: 0 15px 15px 15px;
+    border-radius: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* FLASHING COLOR ANIMATION: Shifting colors on the border */
+@keyframes borderFlash {
+    0% { border-color: #4caf50; }   /* Solid Green */
+    50% { border-color: #81c784; }  /* Light Mint Green */
+    100% { border-color: #4caf50; }
+}
+
+.qr-outer-border {
+    border: 10px solid #4caf50; 
+    border-radius: 12px;
+    padding: 8px;
+    background: white;
+    margin-top: 10px;
+    animation: borderFlash 2s infinite ease-in-out; 
+}
+
+#qrcode img {
+    display: block;
+}
+
+.tap-text {
+    font-size: 12px;
+    color: #111;
+    font-weight: 600;
+    margin: 8px 0 12px 0;
+}
+
+.divider {
+    width: 100%;
+    border: none;
+    border-top: 1px dashed #ccc;
+    margin-bottom: 20px;
+}
+
+/* Ticket Route Typography Layout */
+.ticket-route {
+    color: #ff4d4d; 
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.ticket-zone-num {
+    font-size: 42px;
+    font-weight: 800;
+    color: #000;
+    margin: 2px 0;
+}
+
+.ticket-type-label {
+    font-size: 18px;
+    font-weight: 700;
+    color: #000;
+    letter-spacing: 0.5px;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.passenger-count {
+    font-size: 14px;
+    color: #666;
+    margin: 4px 0 0 0;
+}
+
+/* --- Bottom Active Branding Elements --- */
+@keyframes simultaneousBarFlash {
+    0%, 49.9% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+.bottom-branding-bar {
+    width: 100%;
+    height: 12px;
+    display: flex;
+    margin-top: auto;
+    margin-bottom: 15px;
+    animation: simultaneousBarFlash 1s infinite steps(1); 
+}
+
+.bar-chunk-1 { background-color: #556b2f; flex: 1; }
+.bar-chunk-2 { background-color: #4682b4; flex: 1; }
+.bar-chunk-3 { background-color: #8b4513; flex: 1; }
+
+.animated-progress-track {
+    width: 80%;
+    height: 5px;
+    background-color: #dcdcdc;
+    border-radius: 4px;
+    position: relative;
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+/* The bar is anchored to the left, and its width decreases via JavaScript */
+.animated-progress-bar {
+    height: 100%;
+    background-color: #1e88e5;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    transition: width 1s linear;
+}
+
+.expiry-countdown-text {
+    font-size: 16px;
+    color: #000;
+    margin: 0 0 2px 0;
+}
+
+.expiry-countdown-text strong {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.instructions-link {
+    font-size: 11px;
+    color: #333;
+    text-decoration: underline;
+    margin: 0;
+    cursor: pointer;
+}
